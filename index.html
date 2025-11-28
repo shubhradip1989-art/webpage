@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect & Donate Charity Hub</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #28a745; /* Green */
+            --secondary-color: #007bff; /* Blue */
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --light-color: #ffffff;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, #1e8e3e, #28a745);
+            color: var(--light-color);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            position: relative; /* For the background image */
+            overflow: hidden; /* Ensure image doesn't overflow */
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://via.placeholder.com/1500x300/28a745/ffffff?text=Connect+%26+Donate+Hero'); /* Header Background Image */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3; /* Make the background image subtle */
+            z-index: 0;
+        }
+
+        header .container {
+            position: relative; /* Bring content above the pseudo-element */
+            z-index: 1;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Item Listing Section --- */
+        #listing-section {
+            padding: 40px 0;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .filter-controls select,
+        .filter-controls button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+
+        #item-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-card img {
+            max-width: 100%;
+            height: 180px; /* Fixed height for consistency */
+            object-fit: cover; /* Cover the area, cropping if necessary */
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+        }
+
+        .item-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .item-card p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .item-card .tag {
+            background-color: #ffe57f;
+            color: #343a40;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            align-self: flex-start;
+        }
+
+        .item-card .btn-take {
+            background-color: var(--primary-color);
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .item-card .btn-take:hover {
+            background-color: #1e8e3e;
+        }
+
+        /* --- Donate Form Section --- */
+        #donate-section {
+            background-color: #e9f7ef; /* Lighter Green */
+            padding: 40px 0;
+        }
+
+        #donate-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        #donate-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        #donate-form input[type="text"],
+        #donate-form textarea,
+        #donate-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box; /* Crucial for padding/border not breaking width */
+        }
+
+        #donate-form button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        #donate-form button:hover {
+            background-color: #1e8e3e;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: var(--text-color);
+            color: var(--light-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Message/Modal Style --- */
+        .message {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none; /* Hidden by default */
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .info {
+            background-color: #cce5ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+    </style>
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Function to get a placeholder image URL based on category (used for new donations)
+            function getPlaceholderImage(category) {
+                switch (category) {
+                    case 'Education': return 'https://via.placeholder.com/400x300/607d8b/ffffff?text=Books';
+                    case 'Clothing': return 'https://via.placeholder.com/400x300/4CAF50/ffffff?text=Clothes';
+                    case 'Appliances': return 'https://via.placeholder.com/400x300/FFC107/333333?text=Appliance';
+                    case 'Entertainment': return 'https://via.placeholder.com/400x300/9C27B0/ffffff?text=Games';
+                    case 'Furniture': return 'https://via.placeholder.com/400x300/795548/ffffff?text=Furniture';
+                    default: return 'https://via.placeholder.com/400x300/00BCD4/ffffff?text=Item';
+                }
+            }
+
+            // Initial array of donated items with specific image URLs
+            let items = [
+                { 
+                    id: 1, 
+                    name: "Children's Books", 
+                    category: "Education", 
+                    condition: "Excellent", 
+                    description: "A box of 20 picture and early chapter books.", 
+                    contact: "Jane D.", 
+                    imageUrl: "https://i.postimg.cc/yYpJXkzh/children-book.png" // NEW URL
+                },
+                { 
+                    id: 2, 
+                    name: "Winter Coat (Large)", 
+                    category: "Clothing", 
+                    condition: "Good", 
+                    description: "Warm, dark blue winter jacket. Recently dry-cleaned.", 
+                    contact: "Mark S.", 
+                    imageUrl: "https://i.postimg.cc/5NSgx5LC/wintercoat.png" // NEW URL
+                },
+                { 
+                    id: 3, 
+                    name: "Microwave Oven", 
+                    category: "Appliances", 
+                    condition: "Fair", 
+                    description: "Working microwave, about 5 years old. Pick-up only.", 
+                    contact: "Emily K.", 
+                    imageUrl: "https://i.postimg.cc/XYhC3XHp/microwave.png" // NEW URL
+                },
+                { 
+                    id: 4, 
+                    name: "Board Games Set", 
+                    category: "Entertainment", 
+                    condition: "Excellent", 
+                    description: "Various board games, all pieces included.", 
+                    contact: "Alex P.", 
+                    imageUrl: "https://i.postimg.cc/3wgP708c/boardgame-set.png" // Existing URL
+                }
+            ];
+
+            const itemList = document.getElementById('item-list');
+            const donateForm = document.getElementById('donate-form');
+            const categoryFilter = document.getElementById('category-filter');
+            const donateMessage = document.getElementById('donate-message');
+
+            // --- Function to Render Items ---
+            function renderItems(itemArray) {
+                itemList.innerHTML = ''; // Clear existing items
+
+                if (itemArray.length === 0) {
+                    itemList.innerHTML = '<p class="info" style="display: block;">No items found in this category.</p>';
+                    return;
+                }
+
+                itemArray.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.setAttribute('data-category', item.category);
+
+                    card.innerHTML = `
+                        <img src="${item.imageUrl}" alt="${item.name}" loading="lazy">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="tag">${item.category} - ${item.condition}</div>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">Donor: ${item.contact}</p>
+                        <button class="cta-button btn-take" data-id="${item.id}">I Need This!</button>
+                    `;
+                    itemList.appendChild(card);
+                });
+
+                // Attach event listener to all "I Need This!" buttons
+                document.querySelectorAll('.btn-take').forEach(button => {
+                    button.addEventListener('click', handleTakeItem);
+                });
+            }
+
+            // --- Handle Item Taking/Claiming ---
+            function handleTakeItem(event) {
+                const itemId = parseInt(event.target.getAttribute('data-id'));
+                const claimedItem = items.find(item => item.id === itemId);
+
+                if (confirm(`You are about to claim "${claimedItem.name}". We'll connect you with the donor, ${claimedItem.contact}. Proceed?`)) {
+                    // Simple removal logic for a single-file demo
+                    items = items.filter(item => item.id !== itemId);
+                    renderItems(items);
+                    
+                    // Show confirmation message
+                    const takeMessage = document.createElement('p');
+                    takeMessage.className = 'message success';
+                    takeMessage.style.display = 'block';
+                    takeMessage.textContent = `✅ Successfully claimed "${claimedItem.name}"! An email has been sent to the donor to connect you.`;
+                    
+                    // Prepend the message to the item list section
+                    const listingSection = document.getElementById('listing-section');
+                    const existingMessage = listingSection.querySelector('.success');
+                    if (existingMessage) existingMessage.remove(); // Clear previous message
+                    listingSection.insertBefore(takeMessage, listingSection.firstChild.nextSibling);
+
+                    // Auto-hide message after 5 seconds
+                    setTimeout(() => takeMessage.style.display = 'none', 5000);
+                }
+            }
+
+
+            // --- Handle Donation Form Submission ---
+            donateForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Stop default form submission
+
+                const newItem = {
+                    id: Date.now(), // Use timestamp for unique ID
+                    name: document.getElementById('item-name').value.trim(),
+                    category: document.getElementById('item-category').value,
+                    condition: document.getElementById('item-condition').value,
+                    description: document.getElementById('item-description').value.trim(),
+                    contact: document.getElementById('donor-name').value.trim() || 'Anonymous',
+                    // New items use the generic placeholder image based on category
+                    imageUrl: getPlaceholderImage(document.getElementById('item-category').value) 
+                };
+
+                if (newItem.name === "" || newItem.description === "") {
+                    alert("Please fill in the item name and description.");
+                    return;
+                }
+
+                // Add new item to the array
+                items.unshift(newItem); // Add to the start of the list
+
+                // Show success message
+                donateMessage.textContent = `🎉 Thank you, ${newItem.contact}! Your donation of "${newItem.name}" has been listed!`;
+                donateMessage.className = 'message success';
+                donateMessage.style.display = 'block';
+
+                // Re-render the list to show the new item
+                const selectedCategory = categoryFilter.value;
+                if (selectedCategory === 'All' || selectedCategory === newItem.category) {
+                     renderItems(items.filter(item => selectedCategory === 'All' || item.category === selectedCategory));
+                }
+                
+                // Reset the form
+                donateForm.reset();
+                
+                // Scroll to the item list to see the new item
+                document.getElementById('listing-section').scrollIntoView({ behavior: 'smooth' });
+
+                // Auto-hide message after 5 seconds
+                setTimeout(() => donateMessage.style.display = 'none', 5000);
+            });
+
+            // --- Handle Filtering ---
+            categoryFilter.addEventListener('change', (event) => {
+                const selectedCategory = event.target.value;
+                let filteredItems = items;
+
+                if (selectedCategory !== 'All') {
+                    filteredItems = items.filter(item => item.category === selectedCategory);
+                }
+                
+                renderItems(filteredItems);
+            });
+
+            // --- Initial Load ---
+            renderItems(items);
+        });
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Connect & Donate Hub 🤝</h1>
+            <p>Bridging the gap between unused items and people who need them.</p>
+            <a href="#donate-section" class="cta-button">List an Item to Donate</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="listing-section" class="container">
+            <h2>Items Available Now</h2>
+            
+            <div class="filter-controls">
+                <label for="category-filter">Filter by Category:</label>
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Appliances">Appliances</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div id="item-list">
+                </div>
+            
+        </section>
+
+        <hr>
+
+        <section id="donate-section">
+            <div class="container">
+                <h2>Have something to give? 🤲</h2>
+                <div id="donate-message" class="message"></div>
+                <form id="donate-form">
+                    
+                    <label for="item-name">Item Name:</label>
+                    <input type="text" id="item-name" name="item-name" placeholder="e.g., Small Desk, Children's Bike" required>
+                    
+                    <label for="item-category">Category:</label>
+                    <select id="item-category" name="item-category" required>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Appliances">Appliances</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="item-condition">Condition:</label>
+                    <select id="item-condition" name="item-condition" required>
+                        <option value="Excellent">Excellent (Like New)</option>
+                        <option value="Good">Good (Used, fully functional)</option>
+                        <option value="Fair">Fair (Needs minor repair)</option>
+                    </select>
+
+                    <label for="item-description">Detailed Description:</label>
+                    <textarea id="item-description" name="item-description" rows="4" placeholder="Describe the item, its size, and pickup details." required></textarea>
+
+                    <label for="donor-name">Your Contact Name (for connection):</label>
+                    <input type="text" id="donor-name" name="donor-name" placeholder="e.g., Sarah M. (Optional)">
+
+                    <button type="submit">List My Item Now</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2025 Connect & Donate Charity Hub. A Community Service Project.
+        </div>
+    </footer>
+
+</body>
+</html>
